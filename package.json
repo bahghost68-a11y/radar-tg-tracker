@@ -1,0 +1,25 @@
+{
+  "name": "radar-tg-tracker",
+  "version": "1.0.0",
+  "description": "Bot Telegram de Wallet Tracking Solana avec boutons interactifs — Telegraf + FluxRPC",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc && node dist/index.js",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": ["solana", "telegram", "bot", "tracker", "wallet", "telegraf", "fluxrpc", "sniping"],
+  "license": "MIT",
+  "dependencies": {
+    "@solana/web3.js": "^1.98.0",
+    "dotenv": "^16.4.7",
+    "telegraf": "^4.16.3",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.14",
+    "typescript": "^5.7.0"
+  }
+}
