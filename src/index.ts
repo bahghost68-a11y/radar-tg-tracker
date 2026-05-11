@@ -23,8 +23,9 @@ async function main(): Promise<void> {
   const wallets = db.loadWallets();
 
   // Print config
-  console.log(`[Config] RPC HTTP: ${CONFIG.RPC_HTTP.replace(/\/[a-f0-9-]{36}/, "/***")}`);
-  console.log(`[Config] RPC WS:   ${CONFIG.RPC_WS.replace(/\/[a-f0-9-]{36}/, "/***")}`);
+  console.log(`[Config] RPC HTTP: ${CONFIG.RPC_HTTP}`);
+  console.log(`[Config] RPC WS:   ${CONFIG.RPC_WS}`);
+  console.log(`[Config] API Key:  ${CONFIG.API_KEY ? CONFIG.API_KEY.slice(0, 8) + "..." : "(none)"}`);
   console.log(`[Config] Wallets:  ${wallets.length}`);
   console.log();
 

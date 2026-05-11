@@ -1,7 +1,7 @@
 import WebSocket from "ws";
 import https from "https";
 import http from "http";
-import { CONFIG, SWAP_PROGRAMS, WRAPPED_SOL } from "./config";
+import { CONFIG, SWAP_PROGRAMS, WRAPPED_SOL, getHttpUrl, getWsUrl } from "./config";
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -54,9 +54,10 @@ export function connect(): void {
   if (isConnecting || (ws && ws.readyState === WebSocket.OPEN)) return;
   isConnecting = true;
 
-  console.log(`[Solana] Connexion WSS: ${CONFIG.RPC_WS.replace(/\/[a-f0-9-]{36}/, "/***")}...`);
+  const wsUrl = getWsUrl();
+  console.log(`[Solana] Connexion WSS: ${CONFIG.RPC_WS}...`);
 
-  ws = new WebSocket(CONFIG.RPC_WS, {
+  ws = new WebSocket(wsUrl, {
     headers: { "Content-Type": "application/json" },
   });
 
@@ -132,7 +133,7 @@ export function isConnected(): boolean {
 export function rpcCall(method: string, params: any[]): Promise<any> {
   return new Promise((resolve, reject) => {
     const body = JSON.stringify({ jsonrpc: "2.0", id: rpcId++, method, params });
-    const url = new URL(CONFIG.RPC_HTTP);
+    const url = new URL(getHttpUrl());
     const transport = url.protocol === "https:" ? https : http;
 
     const req = transport.request(

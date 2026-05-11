@@ -7,9 +7,10 @@ export const CONFIG = {
   // Telegram
   TELEGRAM_BOT_TOKEN: process.env.TELEGRAM_BOT_TOKEN || "",
 
-  // FluxRPC endpoints (include API key in URL)
+  // FluxRPC
   RPC_HTTP: process.env.FLUXRPC_HTTP || "https://eu.fluxrpc.com",
   RPC_WS: process.env.FLUXRPC_WS || "wss://ws.eu.fluxrpc.com",
+  API_KEY: process.env.FLUXRPC_API_KEY || "",
 
   // Persistence
   DATA_FILE: process.env.DATA_FILE || path.join(process.cwd(), "tracked_wallets.json"),
@@ -18,6 +19,24 @@ export const CONFIG = {
   RECONNECT_DELAY: parseInt(process.env.RECONNECT_DELAY || "3000", 10),
   MAX_RECONNECT_DELAY: 30000,
 };
+
+export function getHttpUrl(): string {
+  const base = CONFIG.RPC_HTTP;
+  if (CONFIG.API_KEY) {
+    const sep = base.includes("?") ? "&" : "?";
+    return `${base}${sep}key=${CONFIG.API_KEY}`;
+  }
+  return base;
+}
+
+export function getWsUrl(): string {
+  const base = CONFIG.RPC_WS;
+  if (CONFIG.API_KEY) {
+    const sep = base.includes("?") ? "&" : "?";
+    return `${base}${sep}key=${CONFIG.API_KEY}`;
+  }
+  return base;
+}
 
 // Known DEX / Swap Program IDs
 export const SWAP_PROGRAMS: Record<string, string> = {
@@ -38,7 +57,7 @@ export function validate(): void {
     console.error("❌ TELEGRAM_BOT_TOKEN manquant dans .env");
     process.exit(1);
   }
-  if (CONFIG.RPC_HTTP === "https://eu.fluxrpc.com" || CONFIG.RPC_WS === "wss://ws.eu.fluxrpc.com") {
-    console.warn("⚠ FluxRPC URLs sans API key — ajoutez votre clé dans .env");
+  if (!CONFIG.API_KEY && CONFIG.RPC_HTTP === "https://eu.fluxrpc.com") {
+    console.warn("⚠ FLUXRPC_API_KEY manquant — le WebSocket ne fonctionnera pas");
   }
 }
